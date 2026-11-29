@@ -1,12 +1,16 @@
-<!doctype html><html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Michroma&display=swap" rel="stylesheet"><link rel="stylesheet" href="/style.css"><title>REBRN 90: 90 days to reinvent yourself</title><meta name="description" content="REBRN 90 is an AI bodybuilding coach for iPhone and Apple Watch: your training plan, your meals and weekly check-ins for 90 days."></head>
+<!doctype html><html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Michroma&display=swap" rel="stylesheet"><link rel="stylesheet" href="/style.css"><title>REBRN 90: 90 days to reinvent yourself</title><meta property="og:title" content="REBRN 90: 90 days to reinvent yourself"><meta property="og:description" content="Your AI bodybuilding coach on iPhone. Join the waitlist."><meta name="description" content="REBRN 90 is an AI bodybuilding coach for iPhone and Apple Watch: your training plan, your meals and weekly check-ins for 90 days."></head>
 <body><div class="wrap"><header><a class="mark" href="/">REBRN<sup>90</sup></a><nav><a href="/support">Support</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></nav></header>
 <main>
 
 <h1>90 days to reinvent yourself.</h1>
 <p class="lead">REBRN 90 is your bodybuilding coach on iPhone and Apple Watch. A training plan built around your week, meals that hit your numbers, and a weekly check-in that adjusts as you go.</p>
 <div class="dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-<a class="badge" href="/support">Coming soon to the App Store</a>
-<p class="note">Launching first in Australia.</p>
+<form class="join" data-join novalidate>
+<label class="sr" for="email-top">Email address</label>
+<div class="row"><input id="email-top" type="email" name="email" autocomplete="email" inputmode="email" placeholder="you@email.com" required><button type="submit">Join the waitlist</button></div>
+<input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+<p class="note" data-msg role="status">Be first in when it launches, with a free 7-day trial. One short email a week until then; unsubscribe any time.</p>
+</form>
 <div class="grid">
 <div class="card"><h3>Your training plan</h3><p>Sessions matched to the days you can train, with sets, reps and weights logged in seconds.</p></div>
 <div class="card"><h3>Meals that fit</h3><p>A week of meals built to your calories and protein. Swap any meal for one with almost the same macros.</p></div>
@@ -16,5 +20,47 @@
 <div class="card"><h3>Friends, effort only</h3><p>Compare days ticked, sessions and steps with friends. Never weight, never food.</p></div>
 </div>
 
+<h2>Get in first</h2>
+<p>REBRN 90 is launching soon on iPhone, first in Australia. Join the waitlist and you'll get the App Store link on launch day.</p>
+<form class="join" data-join novalidate>
+<label class="sr" for="email-bottom">Email address</label>
+<div class="row"><input id="email-bottom" type="email" name="email" autocomplete="email" inputmode="email" placeholder="you@email.com" required><button type="submit">Join the waitlist</button></div>
+<input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+<p class="note" data-msg role="status">Be first in when it launches, with a free 7-day trial. One short email a week until then; unsubscribe any time.</p>
+</form>
+
 </main>
-<footer><a href="/support">Support</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><br>© 2026 REBRN 90 · Melbourne, Australia</footer></div></body></html>
+<footer><a href="/support">Support</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><br>© 2026 REBRN 90 · Melbourne, Australia</footer></div><script>
+(function () {
+  var URL = "https://taxnmapmoqujuhuyypfq.supabase.co/rest/v1/rpc/join_waitlist";
+  var KEY = "sb_publishable_GDSQIgw-CUtkfpT0_cRoAw_Lqz7784_"; // publishable key: safe in a web page
+  var params = new URLSearchParams(location.search);
+  var source = (params.get("ref") || params.get("utm_source") || "").toLowerCase().replace(/[^a-z0-9_-]/g, "").slice(0, 40) || null;
+  document.querySelectorAll("[data-join]").forEach(function (form) {
+    var msg = form.querySelector("[data-msg]"), button = form.querySelector("button");
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (form.website.value) return; // filled in by bots only
+      var email = form.email.value.trim().toLowerCase();
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { msg.textContent = "That email doesn't look right. Check it and try again."; form.email.focus(); return; }
+      button.disabled = true; button.textContent = "Joining…";
+      fetch(URL, {
+        method: "POST",
+        headers: { apikey: KEY, Authorization: "Bearer " + KEY, "Content-Type": "application/json" },
+        body: JSON.stringify({ email: email, source: source })
+      }).then(function (r) {
+        if (!r.ok) throw new Error(r.status);
+        document.querySelectorAll("[data-join]").forEach(function (f) {
+          f.classList.add("done");
+          f.querySelector(".row").hidden = true;
+          f.querySelector("[data-msg]").textContent = "You're on the list. We'll email " + email + " the day REBRN 90 launches.";
+        });
+      }).catch(function () {
+        button.disabled = false; button.textContent = "Join the waitlist";
+        msg.textContent = "Something went wrong. Try again, or email hello@rebrn90.app.";
+      });
+    });
+  });
+})();
+</script>
+</body></html>

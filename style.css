@@ -29,4 +29,13 @@ strong{color:var(--text)}
 .updated{color:var(--dim);font-size:14px}
 footer{border-top:1px solid var(--line);margin-top:56px;padding-top:20px;font-size:14px;color:var(--dim)}
 footer a{color:var(--dim);margin-right:16px}
-@media (max-width:520px){h1{font-size:32px}nav a{margin-left:12px}}
+.join{margin:0 0 8px;max-width:520px}
+.join .row{display:flex;gap:8px;flex-wrap:wrap}
+.join input[type=email]{flex:1 1 220px;min-width:0;font:inherit;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:28px;padding:12px 20px}
+.join input[type=email]::placeholder{color:var(--dim)}
+.join input[type=email]:focus{outline:2px solid var(--coral);outline-offset:1px}
+.join button{font:inherit;font-weight:700;background:var(--coral);color:var(--bg);border:0;border-radius:28px;padding:12px 24px;cursor:pointer}
+.join button:disabled{opacity:.6;cursor:default}
+.join.done [data-msg]{color:var(--teal);font-size:16px}
+.hp,.sr{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+@media (max-width:520px){h1{font-size:32px}nav a{margin-left:12px}.join button{flex:1 1 100%}}
